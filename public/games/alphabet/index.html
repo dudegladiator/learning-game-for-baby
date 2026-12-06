@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#74c8ff">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>Alphabet Adventure | Little Sky</title>
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <div class="sky">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+    <header>
+      <a class="tool" href="/" aria-label="Go home" title="Home">🏠</a>
+      <div class="brand">Alphabet Adventure</div>
+      <div class="tools">
+        <button class="tool" id="sound" aria-label="Turn sound off" title="Sound" hidden>🔊</button>
+        <button class="tool" id="full" aria-label="Full screen" title="Full screen" hidden>⛶</button>
+      </div>
+    </header>
+    <main class="stage" aria-live="polite">
+      <div class="letter" id="letter">A</div>
+      <button class="picture" id="picture" aria-label="Hear A for Apple">🍎</button>
+      <div class="word" id="word">Apple</div>
+      <p class="hint">Press a letter or tap one below!</p>
+    </main>
+    <div class="keyboard" id="keyboard" role="group" aria-label="Alphabet keyboard"></div>
+  </div>
+</body>
+</html>
