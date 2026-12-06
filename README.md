@@ -12,6 +12,12 @@ Little Sky is a collection of static educational games for young children. Built
 
 There is no backend, build pipeline, account, analytics integration or third-party dependency.
 
+## Night Sky Surprise
+
+Open `/games/night-sky/` for silent keyboard and touch play. Letters choose different matching objects. Numbers, punctuation, Space, arrows and other keys create surprises too. Tap the sky to add an object, tap an object to replay it, or use **Show keys** for the touch keyboard.
+
+Objects appear around the sky, animate for a few seconds, and disappear. At most ten stay active, held keys are throttled, and reduced-motion preferences are respected. Browser shortcuts and Escape keep their normal behavior; operating-system keys can only respond when the browser delivers them to the page.
+
 ## Add a game
 
 1. Create `public/games/<game-name>/index.html` with its own CSS and JavaScript. Use `/shared/base.css` for basic resets if helpful.
