@@ -1,0 +1,82 @@
+body { background: #a6dfff; color: #214c72; }
+.sky {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100dvh; display: grid;
+  grid-template-rows: auto 1fr auto; gap: 12px;
+  padding: 16px clamp(12px, 3vw, 36px) 20px;
+  background: linear-gradient(180deg, #74c8ff, #c0eaff 67%, #e8faff);
+}
+.sun {
+  position: absolute; z-index: -1; right: 7%; top: 12%;
+  width: clamp(60px, 10vw, 112px); aspect-ratio: 1; border-radius: 50%;
+  background: #ffe182; box-shadow: 0 0 0 12px #ffefb84d, 0 0 60px #fff1b7;
+}
+.cloud {
+  position: absolute; z-index: -1; width: 140px; height: 36px;
+  border-radius: 60px; background: white; opacity: .8;
+  animation: float 12s ease-in-out infinite alternate;
+}
+.cloud::before, .cloud::after {
+  content: ''; position: absolute; bottom: 8px; background: white; border-radius: 50%;
+}
+.cloud::before { width: 62px; height: 62px; left: 20px; }
+.cloud::after { width: 80px; height: 80px; left: 48px; }
+.c1 { left: 4%; top: 25%; transform: scale(.85); }
+.c2 { right: 5%; top: 53%; transform: scale(.67); animation-delay: -3s; }
+.c3 { left: 18%; top: 67%; transform: scale(.55); animation-delay: -6s; }
+@keyframes float { to { translate: 35px 8px; } }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { font-weight: 850; font-size: clamp(16px, 2.5vw, 25px); text-align: center; }
+.tools { display: flex; gap: 8px; }
+.tool {
+  display: grid; place-items: center; text-decoration: none; flex-shrink: 0;
+  border: 0; border-radius: 50%; width: 44px; height: 44px;
+  background: #ffffffd9; color: #214c72; font-size: 20px;
+  box-shadow: 0 3px 0 #4a9bd344; cursor: pointer;
+}
+.stage { align-self: center; text-align: center; display: grid; justify-items: center; }
+.letter {
+  font-weight: 950; font-size: clamp(84px, 23vh, 208px); line-height: 1;
+  color: white; text-shadow: 0 5px 0 var(--letter-color, #377cc3);
+  -webkit-text-stroke: 3px var(--letter-color, #377cc3);
+}
+.picture {
+  border: 0; background: transparent; color: inherit;
+  font-size: clamp(76px, 21vh, 176px); line-height: 1.15; padding: 0 12px;
+  filter: drop-shadow(0 7px 3px #2961831a); cursor: pointer;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+.picture img { display: block; width: 1em; height: 1em; margin: .075em 0; }
+.word { font-weight: 900; font-size: clamp(32px, 6vw, 64px); line-height: 1.1; margin: 3px 0; }
+.hint { margin: 10px 0 0; color: #38678a; font-size: 15px; font-weight: 650; }
+.pop { animation: pop .35s cubic-bezier(.2, .8, .4, 1.2); }
+@keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
+.keyboard {
+  justify-self: center; width: min(100%, 860px); display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 8px;
+  background: #ffffff60; border: 1px solid #ffffffb8; border-radius: 22px; padding: 10px;
+}
+.key {
+  height: clamp(44px, 6.3vh, 62px); border: 0; border-radius: 12px;
+  background: white; color: #2b557a; font-weight: 900; font-size: clamp(18px, 2.8vw, 27px);
+  box-shadow: 0 4px 0 #92bfdf; cursor: pointer; touch-action: manipulation;
+}
+.key[aria-pressed=true] { background: #ffdf79; box-shadow: 0 4px 0 #dcae47; color: #77520a; }
+.key:active { transform: translateY(3px); box-shadow: none; }
+@media (max-width: 650px) {
+  .sky { padding: 12px 10px 15px; gap: 8px; }
+  .keyboard { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; padding: 8px; }
+  .key { height: 44px; }
+  .letter { font-size: clamp(78px, 16vh, 145px); }
+  .picture { font-size: clamp(72px, 15vh, 125px); }
+  .word { font-size: 36px; }
+  .c1 { left: -9%; } .c2 { right: -10%; }
+}
+@media (max-height: 500px) and (min-width: 651px) {
+  .sky { padding: 8px 16px 12px; }
+  .stage { grid-template-columns: auto auto; gap: 4px 25px; align-items: center; justify-content: center; }
+  .letter, .picture { font-size: clamp(64px, 24vh, 110px); }
+  .word, .hint { grid-column: 1 / -1; }
+  .word { font-size: 36px; } .hint { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cloud, .pop { animation: none !important; } }
