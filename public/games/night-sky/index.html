@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080e">
+  <meta name="description" content="A little tap, a big surprise. A silent keyboard and touch playground for little explorers.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>Night Sky Surprise | Little Sky</title>
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <div class="night">
+    <header class="toolbar">
+      <a class="tool home" href="/" aria-label="All games"><span aria-hidden="true">←</span><span class="home-text">All games</span></a>
+      <div class="brand"><span aria-hidden="true">✦</span> Night Sky <span class="brand-sub">by Little Sky</span></div>
+      <button class="tool" id="full" aria-label="Full screen" title="Full screen" hidden>⛶</button>
+    </header>
+    <main id="sky" class="sky" aria-label="Night sky playground">
+      <div class="welcome" id="welcome">
+        <div class="welcome-stars" aria-hidden="true"><span>✧</span> ☾ <span>✦</span></div>
+        <p class="eyebrow">A WORLD OF LITTLE WONDERS</p>
+        <h1>Little taps.<br><span>Big surprises.</span></h1>
+        <p>Press any key or tap the sky.</p>
+        <div class="sample-keys" aria-hidden="true"><span>A</span><span>7</span><span>★</span><span>→</span></div>
+      </div>
+    </main>
+    <footer class="playbar">
+      <div class="playbar-row">
+        <p><span class="hint-star" aria-hidden="true">✦</span> Any key. Any little tap.</p>
+        <button class="tool keyboard-toggle" id="show-keys" aria-controls="keyboard" aria-expanded="false"><span aria-hidden="true">⌨</span> <span>Show keys</span></button>
+      </div>
+      <div class="keyboard" id="keyboard" role="group" aria-label="Play keyboard" hidden></div>
+    </footer>
+  </div>
+  <noscript><p class="no-script">Turn on JavaScript to play, or <a href="/">return to all games</a>.</p></noscript>
+</body>
+</html>
