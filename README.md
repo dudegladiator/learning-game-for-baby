@@ -24,6 +24,12 @@ Open `/games/rainbow-painter/` and move the mouse to paint a colourful trail wit
 
 Paint and surprises gently disappear after a few seconds. The game is silent, limits active paint and objects, respects reduced-motion preferences, and pauses its drawing loop when idle or hidden.
 
+## Little Catch
+
+Open `/games/little-catch/` to catch one slowly falling item at a time. Move the mouse without holding a button, hold the left or right arrow key, or slide a finger to move the bucket along the bottom. Each picture has a visible name, and a successful catch briefly keeps the picture and name above the bucket. Misses gently disappear and play continues. There is no colour matching, score, timer, or sound.
+
+The collection contains 215 distinct labelled objects and shapes. Each play session shuffles the whole collection, shows every item once before reshuffling, and avoids an immediate repeat between cycles. The bucket and pictures stay within the play area on resize. Movement and falling pause when the page loses focus or becomes hidden; reduced-motion preferences disable decorative catch animations.
+
 ## Input protection
 
 The homepage and every game use `protectPlay` from `/shared/input-guard.mjs`. It blocks ordinary right-click menus, auxiliary mouse buttons, modified clicks, dragging, text selection, and browser shortcut defaults when the browser delivers cancelable events to the page. Mouse movement, plain left clicks, touch, typing, and keyboard activation of page controls remain usable. Tab cycles within the page instead of moving focus into the browser toolbar.

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf8fb">
+  <meta name="description" content="One little bucket, a sky full of familiar things. Move to catch each picture and discover its name.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>Little Catch | Little Sky</title>
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <div class="catch-game">
+    <header class="toolbar">
+      <a class="tool home" href="/" aria-label="All games"><span aria-hidden="true">←</span><span class="home-text">All games</span></a>
+      <div class="brand"><h1>Little Catch<span aria-hidden="true">✦</span></h1><span class="brand-sub">by Little Sky</span></div>
+      <button class="tool" id="full" aria-label="Full screen" title="Full screen" hidden>⛶</button>
+    </header>
+    <main id="field" class="field" tabindex="0" aria-label="Move your mouse or finger, or use the left and right arrow keys, to move the bucket and catch the falling picture.">
+      <div class="scenery" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="grass"></div>
+      </div>
+      <div id="drop" aria-live="polite" aria-atomic="true" hidden>
+        <div id="drop-label">Apple</div>
+        <div id="drop-picture" class="picture" aria-hidden="true">🍎</div>
+      </div>
+      <div id="bucket" aria-hidden="true">
+        <div class="bucket-shadow"></div>
+        <div class="bucket-art">
+          <div class="bucket-handle"></div>
+          <div class="bucket-body"><span class="bucket-eyes"></span><span class="bucket-smile"></span></div>
+          <div id="bucket-mouth"></div>
+        </div>
+      </div>
+    </main>
+    <footer class="playbar"><p>Move the mouse or use <span class="arrow-keys">← →</span> to catch.</p></footer>
+  </div>
+  <noscript><p class="no-script">Turn on JavaScript to play, or <a href="/">return to all games</a>.</p></noscript>
+</body>
+</html>
