@@ -1,4 +1,7 @@
 import { games } from './games/catalogue.mjs';
+import { protectPlay } from './shared/input-guard.mjs';
+
+protectPlay();
 
 export function renderGames(container, emptyState, entries) {
   container.replaceChildren();

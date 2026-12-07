@@ -1,5 +1,8 @@
 import { Trail, TRAIL_LIFETIME } from './trail.mjs';
 import { toggleFullscreen } from '../../shared/fullscreen.mjs';
+import { protectPlay } from '../../shared/input-guard.mjs';
+
+protectPlay();
 
 const playground = document.querySelector('#playground');
 const canvas = document.querySelector('#paint');

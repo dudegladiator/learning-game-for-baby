@@ -1,5 +1,8 @@
 import { keyForEvent, surpriseForKey } from './data.mjs';
 import { toggleFullscreen } from '../../shared/fullscreen.mjs';
+import { protectPlay } from '../../shared/input-guard.mjs';
+
+protectPlay();
 
 const sky = document.querySelector('#sky');
 const welcome = document.querySelector('#welcome');
@@ -84,10 +87,10 @@ function spawn(key, position = randomPosition()) {
 }
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || document.hidden) return;
+  if (document.hidden) return;
   const key = keyForEvent(event);
   if (!key) return;
-  // Keep links, controls, focus navigation, and browser shortcuts usable.
+  // Keep keyboard activation of page controls usable.
   if ((key === 'Enter' || key === ' ') && event.target.closest?.('a, button, summary')) return;
   if (!['Tab', 'Escape', 'Control', 'Alt', 'Meta', 'Shift', 'CapsLock', 'NumLock', 'ScrollLock'].includes(key) && !/^F\d+$/.test(key)) {
     event.preventDefault();
