@@ -1,0 +1,115 @@
+:root { color-scheme: light; }
+body { background: #fff8ee; color: #554a67; }
+button, a { touch-action: manipulation; }
+:focus-visible { outline-color: #8d68ad; }
+.painter {
+  height: 100vh; height: 100dvh; overflow: hidden; display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px;
+  padding: 20px clamp(12px, 2.6vw, 38px) max(16px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 0 100%, #f8e2df75, transparent 45%),
+    radial-gradient(ellipse at 100% 0, #e9e5f573, transparent 45%), #fff8ee;
+}
+.toolbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.tool {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 8px 14px; border: 1px solid #e7dbd1; border-radius: 15px;
+  background: #ffffff80; color: #665974; font-size: 13px; font-weight: 650;
+  text-decoration: none; cursor: pointer;
+}
+.tool:hover { background: #fff; border-color: #cab7d6; }
+.tool:active { transform: translateY(1px); }
+.home { justify-self: start; }
+.home > :first-child { font-size: 22px; line-height: 1; }
+#full { justify-self: end; min-width: 44px; padding: 4px; font-size: 25px; }
+.brand { text-align: center; }
+h1 { margin: 0; font-size: clamp(16px, 2vw, 21px); letter-spacing: -.5px; font-weight: 850; }
+h1 > span { margin-right: 4px; }
+.brand-sub { display: block; margin-top: 4px; color: #786781; font-size: 10px; letter-spacing: 1px; }
+.paper {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden;
+  touch-action: none; isolation: isolate; border: 1px solid #e8dfd8; border-radius: 28px;
+  background-color: #fffefb;
+  background-image: radial-gradient(#d6c9bc42 .7px, transparent .7px);
+  background-size: 22px 22px;
+  box-shadow: 0 3px 0 #eadfce66, 0 12px 34px #8c756009;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.paper:focus-visible { outline-offset: -5px; }
+.paper::before {
+  content: ''; position: absolute; inset: 8px; border: 1px solid #ede5dd80;
+  border-radius: 21px; pointer-events: none;
+}
+#paint, #stamps { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#paint { display: block; z-index: 1; }
+#stamps { z-index: 2; }
+.welcome {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; padding: 24px; text-align: center;
+  pointer-events: none;
+}
+.welcome-art { margin-bottom: 26px; font-size: clamp(60px, 7vw, 88px); line-height: 1; }
+.welcome-art span { display: inline-block; color: #efb94e; font-size: 25px; vertical-align: top; margin: 4px 20px 0; transform: rotate(-12deg); }
+.welcome-art span:last-child { color: #b799c7; margin-top: 52px; transform: rotate(10deg); }
+.eyebrow { margin: 0 0 15px; color: #8a658f; font-size: 10px; font-weight: 750; letter-spacing: 2.5px; }
+h2 { max-width: 600px; margin: 0; color: #675277; font-size: clamp(30px, 4.3vw, 54px); font-weight: 850; letter-spacing: -1.8px; line-height: 1.12; }
+.welcome > p:last-child { margin: 18px 0 0; color: #7c6c7d; font-size: 15px; }
+#brush {
+  position: absolute; z-index: 3; width: 28px; height: 28px; border-radius: 50%;
+  translate: -50% -50%; border: 2px solid var(--brush-color, #d280c0);
+  box-shadow: 0 0 0 5px #ffffff80; opacity: .65; pointer-events: none;
+}
+.stamp {
+  --stamp-size: 112px;
+  position: absolute; display: grid; place-items: center; width: var(--stamp-size); height: var(--stamp-size);
+  left: clamp(calc(var(--stamp-size) / 2 + 18px), var(--x), calc(100% - var(--stamp-size) / 2 - 18px));
+  top: clamp(calc(var(--stamp-size) / 2 + 18px), var(--y), calc(100% - var(--stamp-size) / 2 - 18px));
+  translate: -50% -50%; transform: rotate(var(--tilt, 0deg)); pointer-events: none;
+  animation: appear 3.5s both; font-size: calc(var(--stamp-size) * .76);
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  filter: drop-shadow(0 5px 4px #b39e8018);
+}
+.picture { display: block; line-height: 1; animation-duration: 3.5s; animation-fill-mode: both; }
+.stamp[data-kind=flower] .picture { animation-name: bloom; transform-origin: center 80%; }
+.stamp[data-kind=butterfly] .picture { animation-name: flutter; }
+.stamp[data-kind=star] .picture { animation-name: twirl; }
+@keyframes appear { 0% { opacity: 0; scale: .65; } 12%, 80% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .9; } }
+@keyframes bloom { 0% { transform: rotate(-15deg) scale(.7); } 25%, 75% { transform: rotate(10deg); } 50%, 100% { transform: rotate(-8deg); } }
+@keyframes flutter { 0%, 40%, 80% { transform: translate(-8px, 4px) rotate(-10deg) scaleX(.7); } 20%, 60%, 100% { transform: translate(8px, -8px) rotate(10deg); } }
+@keyframes twirl { from { transform: rotate(-15deg); } to { transform: rotate(345deg); } }
+.playbar { display: flex; justify-content: center; align-items: center; gap: 13px; min-height: 24px; }
+.playbar p { margin: 0; color: #796c80; font-size: 13px; line-height: 1.6; }
+.playbar p > span { color: #7c6c7d; margin-left: 5px; }
+.paint-dots { display: flex; gap: 4px; }
+.paint-dots i { width: 8px; height: 8px; border-radius: 50%; background: #efa7b4; }
+.paint-dots i:nth-child(2) { background: #f2cd73; }
+.paint-dots i:nth-child(3) { background: #a6cbbd; }
+.no-script { position: fixed; z-index: 4; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 16px; border: 1px solid #e7dbd1; border-radius: 12px; background: #fff8ee; text-align: center; }
+.no-script a { color: #785595; }
+@media (max-width: 600px) {
+  .painter { gap: 12px; padding-top: 12px; }
+  .toolbar { gap: 8px; }
+  .home-text { display: none; }
+  .home { padding: 6px 11px; }
+  .paper { border-radius: 22px; }
+  .paper::before { inset: 6px; border-radius: 16px; }
+  .welcome { padding: 18px; }
+  .welcome-art { margin-bottom: 23px; }
+  .welcome-art span { margin-left: 10px; margin-right: 10px; }
+  .eyebrow { font-size: 8px; letter-spacing: 2px; }
+  h2 { max-width: 280px; letter-spacing: -1px; }
+  .welcome > p:last-child { font-size: 13px; }
+  .stamp { --stamp-size: 86px; }
+  .playbar { gap: 8px; }
+  .playbar p { font-size: 11px; }
+  .playbar p > span { margin-left: 2px; }
+}
+@media (max-height: 500px) {
+  .painter { padding-top: 8px; padding-bottom: 8px; gap: 8px; }
+  .brand-sub, .welcome-art, .eyebrow { display: none; }
+  h2 { max-width: none; font-size: 28px; }
+  .welcome > p:last-child { margin-top: 12px; font-size: 13px; }
+  .stamp { --stamp-size: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp, .stamp .picture { animation: none !important; }
+}

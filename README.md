@@ -18,6 +18,12 @@ Open `/games/night-sky/` for silent keyboard and touch play. Letters choose diff
 
 Objects appear around the sky, animate for a few seconds, and disappear. At most ten stay active, held keys are throttled, and reduced-motion preferences are respected. Browser shortcuts and Escape keep their normal behavior; operating-system keys can only respond when the browser delivers them to the page.
 
+## Rainbow Painter
+
+Open `/games/rainbow-painter/` and move the mouse to paint a colourful trail without holding a button. Click to reveal an animated flower, butterfly or star. On touchscreens, slide a finger to paint and tap for a surprise. The playground also accepts Enter or Space when focused.
+
+Paint and surprises gently disappear after a few seconds. The game is silent, limits active paint and objects, respects reduced-motion preferences, and pauses its drawing loop when idle or hidden.
+
 ## Add a game
 
 1. Create `public/games/<game-name>/index.html` with its own CSS and JavaScript. Use `/shared/base.css` for basic resets if helpful.
