@@ -1,5 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+.play-protected { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid #365da3; outline-offset: 5px; }

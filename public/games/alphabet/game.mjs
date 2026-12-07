@@ -1,6 +1,9 @@
 import { alphabet, letterIndex } from './data.mjs';
 import { speak, stopSpeech } from '../../shared/audio.mjs';
 import { toggleFullscreen } from '../../shared/fullscreen.mjs';
+import { protectPlay } from '../../shared/input-guard.mjs';
+
+protectPlay();
 
 const letter = document.querySelector('#letter');
 const picture = document.querySelector('#picture');
